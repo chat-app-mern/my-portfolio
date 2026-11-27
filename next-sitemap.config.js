@@ -6,8 +6,8 @@ module.exports = {
     trailingSlash: true,
     transform: async (config, path) => {
         const pageDates = {
-            '/': '2025-05-06',
-            '/contact-me': '2025-05-06',
+            '/': '2026-11-27',
+            '/contact-me': '2026-11-27',
         };
         return {
             loc: path,

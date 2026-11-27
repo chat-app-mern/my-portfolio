@@ -37,9 +37,11 @@ const CommonHead = ({ metaData, pageType }) => {
             '@type': 'Person',
             '@id': `${BASE_URL}/#person`,
             name: 'Maurya Soni',
-            jobTitle: 'Frontend Developer',
+            jobTitle: 'Frontend Engineer',
+            description:
+                'Frontend Engineer with 2+ years of experience building scalable, responsive web applications, user dashboards, and admin tools with React.js, Next.js, TypeScript, and Tailwind CSS.',
             email: 'mailto:mauryasoni71@gmail.com',
-            image: `${BASE_URL}/images/hero-image.jpg`,
+            image: `${BASE_URL}/images/maurya-main-hero-image.png`,
             worksFor: {
                 '@type': 'Organization',
                 name: 'Krishaweb',
@@ -60,6 +62,15 @@ const CommonHead = ({ metaData, pageType }) => {
             hasCredential: [
                 {
                     '@type': 'EducationalOccupationalCredential',
+                    name: 'AWS Certified Cloud Practitioner',
+                    credentialCategory: 'certificate',
+                    recognizedBy: {
+                        '@type': 'Organization',
+                        name: 'Amazon Web Services (AWS)',
+                    },
+                },
+                {
+                    '@type': 'EducationalOccupationalCredential',
                     name: 'Verified Certifications',
                     credentialCategory: 'certificate',
                     recognizedBy: {
@@ -71,15 +82,32 @@ const CommonHead = ({ metaData, pageType }) => {
                 },
             ],
             knowsAbout: [
-                'React',
+                'JavaScript (ES6+)',
+                'TypeScript',
+                'HTML5',
+                'CSS3',
+                'React.js',
                 'Next.js',
-                'JavaScript',
                 'Tailwind CSS',
+                'Bootstrap',
+                'Microfrontends',
+                'Responsive Design',
+                'Redux Toolkit',
+                'TanStack Query',
+                'Context API',
+                'REST API Integration',
+                'Stripe',
+                'Socket.IO',
                 'Node.js',
+                'Express.js',
+                'NestJS',
                 'MongoDB',
-                'HTML',
-                'CSS',
-                'SCSS',
+                'MySQL',
+                'Elasticsearch',
+                'Mongoose',
+                'Sequelize',
+                'Grafana Faro',
+                'SonarQube',
             ],
             sameAs: [
                 'https://www.linkedin.com/in/mauryasoni',
@@ -140,7 +168,7 @@ const CommonHead = ({ metaData, pageType }) => {
         url: `${BASE_URL}/contact-me/`,
         name: 'Contact Maurya Soni',
         description:
-            'Get in touch with Maurya Soni, Frontend Developer, for collaboration or inquiries.',
+            'Get in touch with Maurya Soni, Frontend Engineer specializing in React.js, Next.js, and TypeScript, for collaboration or inquiries.',
         mainEntity: {
             '@id': `${BASE_URL}/#person`,
         },

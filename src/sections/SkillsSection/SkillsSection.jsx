@@ -2,69 +2,133 @@ import CommonSectionWrapper from 'components/components/CommonSectionWrapper/Com
 import SkillCard from 'components/components/SkillCard/SkillCard';
 
 const SkillsSection = () => {
-    const skillsData = [
+    const skillCategories = [
         {
-            id: 1,
-            name: 'HTML',
-            image: '/images/html.png',
-            description:
-                'Building semantic, accessible, and well-structured foundations for web pages.',
+            category: 'Languages',
+            skills: [
+                {
+                    name: 'JavaScript (ES6+)',
+                    image: '/images/js.png',
+                },
+                {
+                    name: 'TypeScript',
+                    image: '/images/typescript.svg',
+                },
+                {
+                    name: 'HTML5',
+                    image: '/images/html.png',
+                },
+                {
+                    name: 'CSS3',
+                    image: '/images/css.png',
+                },
+            ],
         },
         {
-            id: 2,
-            name: 'CSS',
-            image: '/images/css.png',
-            description:
-                'Creating responsive, visually appealing layouts using Flexbox, Grid, and SCSS.',
+            category: 'Frontend',
+            skills: [
+                {
+                    name: 'React.js',
+                    image: '/images/react.png',
+                },
+                {
+                    name: 'Next.js',
+                    image: '/images/nextjs.svg',
+                },
+                {
+                    name: 'Tailwind CSS',
+                    image: '/images/tailwind-css.png',
+                },
+                {
+                    name: 'Bootstrap',
+                    image: '/images/bootstrap.svg',
+                },
+                {
+                    name: 'Microfrontends',
+                    image: '/images/microfrontends.svg',
+                },
+                {
+                    name: 'Responsive Design',
+                    image: '/images/responsive-design.svg',
+                },
+            ],
         },
         {
-            id: 3,
-            name: 'Javascript',
-            image: '/images/js.png',
-            description:
-                'Writing clean, modern ES6+ code to bring interfaces to life with dynamic interactions.',
+            category: 'Backend',
+            skills: [
+                {
+                    name: 'Node.js',
+                    image: '/images/node-js.png',
+                },
+                {
+                    name: 'Express.js',
+                    image: '/images/express.svg',
+                },
+                {
+                    name: 'NestJS',
+                    image: '/images/nestjs.svg',
+                },
+            ],
         },
         {
-            id: 4,
-            name: 'Tailwind CSS',
-            image: '/images/tailwind-css.png',
-            description:
-                'Styling beautiful, responsive interfaces efficiently using utility classes.',
-        },
-        {
-            id: 5,
-            name: 'ReactJS',
-            image: '/images/react.png',
-            description:
-                'Developing modular, high-performance applications using modern hooks and state management.',
-        },
-        {
-            id: 6,
-            name: 'NodeJS',
-            image: '/images/node-js.png',
-            description:
-                'Building scalable backend services and REST APIs to power full-stack applications.',
+            category: 'Databases, Search & ORMs',
+            skills: [
+                {
+                    name: 'MongoDB',
+                    image: '/images/mongodb.svg',
+                },
+                {
+                    name: 'MySQL',
+                    image: '/images/mysql.svg',
+                },
+                {
+                    name: 'Elasticsearch',
+                    image: '/images/elasticsearch.svg',
+                },
+                {
+                    name: 'Mongoose',
+                    image: '/images/mongoose.svg',
+                },
+                {
+                    name: 'Sequelize',
+                    image: '/images/sequelize.svg',
+                },
+            ],
         },
     ];
+
     return (
         <CommonSectionWrapper
             title={'Skills'}
             description={
-                'The core technologies and tools I use to build modern web applications.'
+                'Languages, frontend frameworks, backend technologies, databases, and ORMs I work with.'
             }
             sectionId={'skills'}
         >
-            <div className="flex flex-wrap -mx-4 gap-y-10 justify-center">
-                {skillsData.map((skill) => (
-                    <SkillCard
-                        key={skill.id}
-                        name={skill.name}
-                        image={skill.image}
-                        description={skill.description}
-                    />
+            <div className="flex flex-col gap-12">
+                {skillCategories.map((group) => (
+                    <div key={group.category}>
+                        <h3
+                            className="text-xl md:text-2xl font-bold text-lightGrey text-center pb-6"
+                            data-aos="fade-up"
+                            data-aos-delay="250"
+                        >
+                            {group.category}
+                        </h3>
+                        <div className="flex flex-wrap -mx-3 gap-y-6 justify-center">
+                            {group.skills.map((skill) => (
+                                <SkillCard
+                                    key={skill.name}
+                                    name={skill.name}
+                                    image={skill.image}
+                                />
+                            ))}
+                        </div>
+                    </div>
                 ))}
             </div>
         </CommonSectionWrapper>
     );
 };
+
 export default SkillsSection;

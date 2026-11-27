@@ -7,16 +7,16 @@ import CommonHead from 'components/components/CommonHead/CommonHead';
 
 export default function HomePage() {
     const metaHome = {
-        title: 'Maurya Soni | Frontend Developer',
+        title: 'Maurya Soni | Frontend Engineer',
         description:
-            'I am a Frontend Developer specializing in building responsive, user-friendly, and modern web interfaces using React, JavaScript, and UI best practices.',
+            'Frontend Engineer with 2+ years of experience building scalable, responsive web applications, dashboards, and admin tools with React.js, Next.js, TypeScript, and Tailwind CSS.',
         keywords:
-            'Frontend Developer, React Developer, Web Developer, UI Developer, JavaScript Developer, Portfolio, Maurya Soni',
+            'Frontend Engineer, Frontend Developer, React.js, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Bootstrap, Microfrontends, Responsive Design, Node.js, Express.js, NestJS, MongoDB, MySQL, Elasticsearch, Mongoose, Sequelize, Redux Toolkit, TanStack Query, Portfolio, Maurya Soni',
         og: {
-            title: 'Maurya Soni | Frontend Developer',
+            title: 'Maurya Soni | Frontend Engineer — React.js, Next.js & TypeScript',
             description:
-                'Explore the portfolio of Maurya Soni, a Frontend Developer crafting modern and high-performance user interfaces.',
-            image: '/images/hero-image.jpg',
+                'Explore the portfolio of Maurya Soni, a Frontend Engineer building scalable web applications, dashboards, and high-performance user interfaces.',
+            image: '/images/maurya-main-hero-image.png',
         },
     };
     return (

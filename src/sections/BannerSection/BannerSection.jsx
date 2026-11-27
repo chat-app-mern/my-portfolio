@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const BannerSection = () => {
-    const [experience, setExperience] = useState('1+');
+    const [experience, setExperience] = useState('2+');
 
     useEffect(() => {
         setExperience(calculateExperience('2024-05-06'));
@@ -24,7 +24,7 @@ const BannerSection = () => {
                                     Maurya Soni
                                 </span>
                                 <span className="text-primary font-black text-center md:text-left text-4xl md:text-5xl uppercase block">
-                                    Frontend Developer
+                                    Frontend Engineer
                                 </span>
                             </h1>
                             <div>
@@ -108,11 +108,12 @@ const BannerSection = () => {
                     </div>
                     <div className="w-full lg:w-6/12 px-4">
                         <div className="lg:py-5">
-                            <div className="pb-[85%] relative">
+                            <div className="aspect-square w-full max-w-[480px] mx-auto relative overflow-hidden rounded-2xl">
                                 <Image
-                                    src={'/images/maurya-main-hero-image.jpg'}
-                                    alt="Maurya Soni — Frontend Developer"
-                                    className="object-cover object-center rounded-lg bg-primary"
+                                    src={'/images/maurya-main-hero-image.png'}
+                                    alt="Maurya Soni — Frontend Engineer"
+                                    className="object-contain object-center"
+                                    sizes="(max-width: 1024px) 100vw, 480px"
                                     fill
                                     priority
                                 />

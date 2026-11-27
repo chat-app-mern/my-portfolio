@@ -12,7 +12,7 @@ const NotFound = () => {
             title: '404 - Page Not Found',
             description:
                 "Oops! The page you're looking for cannot be found. Visit our homepage to continue browsing.",
-            image: '/images/hero-image.jpg',
+            image: '/images/maurya-main-hero-image.png',
         },
     };
 

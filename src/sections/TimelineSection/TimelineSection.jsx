@@ -4,7 +4,7 @@ import TimelineCard from 'components/components/TimelineCard/TimelineCard';
 import calculateExperience from 'components/utils/calculateExperience';
 
 const TimelineSection = () => {
-    const [experience, setExperience] = useState('1+');
+    const [experience, setExperience] = useState('2+');
 
     useEffect(() => {
         setExperience(calculateExperience('2024-05-06'));
@@ -13,7 +13,7 @@ const TimelineSection = () => {
         {
             id: 1,
             title: 'Krishaweb',
-            description: `Frontend Developer (${experience} years) | May 2024 - Present. Developing scalable, responsive user interfaces using React and Next.js, and collaborating with cross-functional teams to ship production-ready applications.`,
+            description: `Frontend Developer (${experience} years) | May 2024 - Present. Built and maintained responsive websites, dashboards, and admin tools using React.js, Next.js, TypeScript, and Tailwind CSS—integrating REST APIs, Redux Toolkit, TanStack Query, Stripe, Socket.IO, SonarQube quality improvements, and Grafana Faro monitoring.`,
             url: 'https://www.krishaweb.com'
         },
         {

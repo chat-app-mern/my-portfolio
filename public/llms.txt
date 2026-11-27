@@ -1,10 +1,16 @@
 # Maurya Soni
 
-> Maurya Soni is a frontend developer based in Ahmedabad, India. He builds clean, responsive, and high-performance web interfaces with React, Next.js, Tailwind CSS, and JavaScript.
+> Maurya Soni is a Frontend Engineer based in Ahmedabad, India, with 2+ years of experience building scalable, responsive web applications with React.js, Next.js, and TypeScript.
+
+## Headline
+
+Frontend Engineer | React.js, Next.js & TypeScript | Scalable Web Applications
 
 ## Summary
 
-Maurya Soni is a frontend developer currently working at Krishaweb. He focuses on modern web application interfaces, performance-conscious frontend development, and smooth collaboration across the product lifecycle. He also has working knowledge of backend development with Node.js, MongoDB, and Sequelize.
+Maurya Soni is a Frontend Engineer with 2+ years of experience building responsive web applications across public-facing websites, user dashboards, and admin tools, with a strong focus on performance, usability, and code quality.
+
+His work includes building reusable components, forms, and data tables (with validation, filtering, sorting, and pagination), integrating REST APIs, and developing features such as subscription checkout, booking flows, and analytics dashboards. He uses Redux Toolkit and Context API for state management, TanStack Query for data fetching and caching, Tailwind CSS for responsive UI development, Stripe for payments, and Socket.IO for real-time features. He also has working knowledge of Node.js, Express.js, and MongoDB to understand API behavior and debug issues across the frontend and backend, improves code quality with SonarQube, monitors frontend errors with Grafana Faro, and leverages AI-assisted development tools alongside thorough review and testing.
 
 ## Location
 
@@ -13,21 +19,57 @@ Ahmedabad, India
 ## Current Role
 
 - Frontend Developer at Krishaweb
-- Start date: May 2024
-- Focus: React, Next.js, responsive UI development, production-ready frontend implementation
+- Start date: May 2024 - Present
+- Focus:
+  - Built and maintained responsive websites and dashboards using React.js, Next.js, TypeScript, and Tailwind CSS
+  - Developed reusable components, forms, and data tables with validation, filtering, sorting, and pagination
+  - Integrated REST APIs and managed application state and server data with Redux Toolkit, Context API, and TanStack Query
+  - Integrated Stripe payments and implemented real-time features using Socket.IO
+  - Improved code quality by resolving SonarQube findings, reducing duplication, and removing unused code; integrated Grafana Faro for frontend error monitoring
+  - Collaborated with designers, backend developers, and QA to deliver features, resolve bugs, and verify fixes across user workflows
 
 ## Core Skills
 
-- HTML
-- CSS
-- SCSS
-- Tailwind CSS
-- JavaScript
-- React
+### Languages
+- JavaScript (ES6+)
+- TypeScript
+- HTML5
+- CSS3
+
+### Frontend
+- React.js
 - Next.js
+- Tailwind CSS
+- Bootstrap
+- Microfrontends
+- Responsive Design
+- Redux Toolkit
+- TanStack Query
+- Context API
+
+### Backend & Integrations
 - Node.js
+- Express.js
+- NestJS
+- REST API Integration
+- Stripe
+- Socket.IO
+
+### Databases, Search & ORMs
 - MongoDB
+- MySQL
+- Elasticsearch
+- Mongoose
 - Sequelize
+
+### Code Quality & Monitoring
+- Grafana Faro
+- SonarQube
+
+## Certifications & Honors
+
+- AWS Certified Cloud Practitioner (Amazon Web Services)
+- On the Spot Award (Krishaweb)
 
 ## Education
 

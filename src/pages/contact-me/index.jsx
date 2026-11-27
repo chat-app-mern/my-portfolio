@@ -5,16 +5,16 @@ import ReCaptchaProviderWrapper from 'components/wrappers/RecaptchaWrapper/Recap
 
 const ContactMePage = () => {
     const metaContact = {
-        title: 'Contact Maurya Soni | Frontend Developer',
+        title: 'Contact Maurya Soni | Frontend Engineer',
         description:
-            'Get in touch with Maurya Soni for collaboration, freelance inquiries, or any questions about frontend development projects.',
+            'Get in touch with Maurya Soni, Frontend Engineer specializing in React.js, Next.js, and TypeScript, for collaboration, freelance inquiries, or web application projects.',
         keywords:
-            'contact Maurya Soni, hire frontend developer, collaboration, get in touch',
+            'contact Maurya Soni, hire frontend engineer, hire React Next.js TypeScript developer, collaboration, get in touch',
         og: {
-            title: 'Contact Maurya Soni | Frontend Developer',
+            title: 'Contact Maurya Soni | Frontend Engineer',
             description:
-                'Reach out to Maurya Soni, Frontend Developer based in Ahmedabad, for collaboration or project inquiries.',
-            image: '/images/hero-image.jpg',
+                'Reach out to Maurya Soni, Frontend Engineer based in Ahmedabad, for collaboration or scalable web application inquiries.',
+            image: '/images/maurya-main-hero-image.png',
         },
     };
 

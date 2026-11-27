@@ -11,7 +11,7 @@ const ThankYouPage = () => {
         og: {
             title: 'Thank You | Maurya Soni',
             description: 'Your message has been received.',
-            image: '/images/hero-image.jpg',
+            image: '/images/maurya-main-hero-image.png',
         },
     };
     return (
