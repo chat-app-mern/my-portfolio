@@ -1,9 +1,11 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-
-const BASE_URL = 'https://portfolio-maurya-soni.vercel.app';
+import siteData from 'components/data/siteData.json';
 
 const CommonHead = ({ metaData, pageType }) => {
+    const { site, links, projects, pages, seo } = siteData;
+    const BASE_URL = site.baseUrl;
+
     const title = metaData?.title ?? '';
     const description = metaData?.description ?? '';
     const keywords = metaData?.keywords ?? '';
@@ -25,7 +27,7 @@ const CommonHead = ({ metaData, pageType }) => {
     const websiteSchema = {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'Maurya Soni — Portfolio',
+        name: site.siteName,
         url: `${BASE_URL}/`,
     };
 
@@ -36,139 +38,65 @@ const CommonHead = ({ metaData, pageType }) => {
         mainEntity: {
             '@type': 'Person',
             '@id': `${BASE_URL}/#person`,
-            name: 'Maurya Soni',
-            jobTitle: 'Frontend Engineer',
-            description:
-                'Frontend Engineer with 2+ years of experience building scalable, responsive web applications, user dashboards, and admin tools with React.js, Next.js, TypeScript, and Tailwind CSS.',
-            email: 'mailto:mauryasoni71@gmail.com',
-            image: `${BASE_URL}/images/maurya-main-hero-image.png`,
+            name: site.name,
+            jobTitle: site.role,
+            description: seo.personDescription,
+            email: `mailto:${site.email}`,
+            image: `${BASE_URL}${site.heroImage}`,
             worksFor: {
                 '@type': 'Organization',
-                name: 'Krishaweb',
-                url: 'https://www.krishaweb.com',
+                name: seo.worksFor.name,
+                url: seo.worksFor.url,
             },
-            alumniOf: [
-                {
-                    '@type': 'EducationalOrganization',
-                    name: 'Charusat University',
-                    url: 'https://www.charusat.ac.in',
-                },
-            ],
+            alumniOf: seo.alumniOf.map((edu) => ({
+                '@type': 'EducationalOrganization',
+                name: edu.name,
+                url: edu.url,
+            })),
             address: {
                 '@type': 'PostalAddress',
-                addressLocality: 'Ahmedabad',
-                addressCountry: 'IN',
+                addressLocality: site.location.locality,
+                addressCountry: site.location.country,
             },
-            hasCredential: [
-                {
-                    '@type': 'EducationalOccupationalCredential',
-                    name: 'AWS Certified Cloud Practitioner',
-                    credentialCategory: 'certificate',
-                    recognizedBy: {
-                        '@type': 'Organization',
-                        name: 'Amazon Web Services (AWS)',
-                    },
+            hasCredential: seo.credentials.map((cred) => ({
+                '@type': 'EducationalOccupationalCredential',
+                name: cred.name,
+                credentialCategory: 'certificate',
+                recognizedBy: {
+                    '@type': 'Organization',
+                    name: cred.recognizedBy.name,
+                    ...(cred.recognizedBy.url
+                        ? { url: cred.recognizedBy.url }
+                        : {}),
                 },
-                {
-                    '@type': 'EducationalOccupationalCredential',
-                    name: 'Verified Certifications',
-                    credentialCategory: 'certificate',
-                    recognizedBy: {
-                        '@type': 'Organization',
-                        name: 'Credly',
-                        url: 'https://www.credly.com',
-                    },
-                    url: 'https://www.credly.com/users/mauryasoni/badges',
-                },
-            ],
-            knowsAbout: [
-                'JavaScript (ES6+)',
-                'TypeScript',
-                'HTML5',
-                'CSS3',
-                'React.js',
-                'Next.js',
-                'Tailwind CSS',
-                'Bootstrap',
-                'Microfrontends',
-                'Responsive Design',
-                'Redux Toolkit',
-                'TanStack Query',
-                'Context API',
-                'REST API Integration',
-                'Stripe',
-                'Socket.IO',
-                'Node.js',
-                'Express.js',
-                'NestJS',
-                'MongoDB',
-                'MySQL',
-                'Elasticsearch',
-                'Mongoose',
-                'Sequelize',
-                'Grafana Faro',
-                'SonarQube',
-            ],
+                ...(cred.url ? { url: cred.url } : {}),
+            })),
+            knowsAbout: seo.knowsAbout,
             sameAs: [
-                'https://www.linkedin.com/in/mauryasoni',
-                'https://www.instagram.com/_mauryasoni_',
-                'https://www.credly.com/users/mauryasoni/badges',
-                'https://github.com/maurya22010',
+                links.linkedin,
+                links.instagram,
+                links.credly,
+                links.github,
             ],
         },
     };
 
-    const projectsSchema = [
-        {
-            '@context': 'https://schema.org',
-            '@type': 'SoftwareSourceCode',
-            name: 'Freshly — Recipe App',
-            description:
-                'A recipe discovery app built with Next.js. Users can browse, search, and save recipes with SSG for fast load times and strong SEO.',
-            programmingLanguage: ['JavaScript', 'Next.js', 'React'],
-            codeRepository: 'https://github.com/maurya22010/recipe-app',
-            author: { '@id': `${BASE_URL}/#person` },
-        },
-        {
-            '@context': 'https://schema.org',
-            '@type': 'SoftwareSourceCode',
-            name: 'Leave App — Leave Management System',
-            description:
-                'A leave management system built on the MERN Stack with role-based access control for employees and managers.',
-            programmingLanguage: [
-                'JavaScript',
-                'React',
-                'Node.js',
-                'MongoDB',
-            ],
-            codeRepository:
-                'https://github.com/maurya22010/leave-mgmt-frontend',
-            author: { '@id': `${BASE_URL}/#person` },
-        },
-        {
-            '@context': 'https://schema.org',
-            '@type': 'SoftwareSourceCode',
-            name: 'FoodMart — Food Delivery Platform',
-            description:
-                'A food delivery platform built on the MERN Stack with product listings, cart management, and a full checkout flow.',
-            programmingLanguage: [
-                'JavaScript',
-                'React',
-                'Node.js',
-                'MongoDB',
-            ],
-            codeRepository: 'https://github.com/maurya22010/foodmart-frontend',
-            author: { '@id': `${BASE_URL}/#person` },
-        },
-    ];
+    const projectsSchema = projects.items.map((project) => ({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareSourceCode',
+        name: project.schemaName || project.title,
+        description: project.schemaDescription || project.description,
+        programmingLanguage: project.programmingLanguage,
+        codeRepository: project.link,
+        author: { '@id': `${BASE_URL}/#person` },
+    }));
 
     const contactPageSchema = {
         '@context': 'https://schema.org',
         '@type': 'ContactPage',
         url: `${BASE_URL}/contact-me/`,
-        name: 'Contact Maurya Soni',
-        description:
-            'Get in touch with Maurya Soni, Frontend Engineer specializing in React.js, Next.js, and TypeScript, for collaboration or inquiries.',
+        name: pages.contact.schema.name,
+        description: pages.contact.schema.description,
         mainEntity: {
             '@id': `${BASE_URL}/#person`,
         },
@@ -215,7 +143,7 @@ const CommonHead = ({ metaData, pageType }) => {
             <meta property="og:image:height" content="630" />
             <meta property="og:type" content="website" />
             <meta property="og:url" content={canonicalUrl} />
-            <meta property="og:site_name" content="Maurya Soni — Portfolio" />
+            <meta property="og:site_name" content={site.siteName} />
 
             {/* Twitter / X Card */}
             <meta name="twitter:card" content="summary_large_image" />
@@ -245,9 +173,9 @@ const CommonHead = ({ metaData, pageType }) => {
 
             {/* SoftwareSourceCode schema for each project — homepage only */}
             {isHomePage &&
-                projectsSchema.map((schema, i) => (
+                projectsSchema.map((schema) => (
                     <script
-                        key={i}
+                        key={schema.codeRepository || schema.name}
                         type="application/ld+json"
                         dangerouslySetInnerHTML={{
                             __html: JSON.stringify(schema),

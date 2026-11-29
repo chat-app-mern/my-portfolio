@@ -1,0 +1,399 @@
+{
+    "site": {
+        "baseUrl": "https://portfolio-maurya-soni.vercel.app",
+        "siteName": "Maurya Soni — Portfolio",
+        "brandInitials": "MS",
+        "name": "Maurya Soni",
+        "role": "Frontend Engineer",
+        "headline": "Frontend Engineer | React.js, Next.js & TypeScript | Scalable Web Applications",
+        "experienceStartDate": "2024-05-06",
+        "defaultExperience": "2+",
+        "email": "mauryasoni71@gmail.com",
+        "heroImage": "/images/maurya-main-hero-image.png",
+        "location": {
+            "locality": "Ahmedabad",
+            "country": "IN"
+        }
+    },
+    "links": {
+        "linkedin": "https://www.linkedin.com/in/mauryasoni",
+        "credly": "https://www.credly.com/users/mauryasoni/badges",
+        "mail": "mailto:mauryasoni71@gmail.com",
+        "github": "https://github.com/maurya22010",
+        "instagram": "https://www.instagram.com/_mauryasoni_"
+    },
+    "socialLinks": [
+        {
+            "key": "linkedin",
+            "href": "https://www.linkedin.com/in/mauryasoni",
+            "icon": "/images/linkedin.svg",
+            "label": "Maurya Soni on LinkedIn",
+            "external": true
+        },
+        {
+            "key": "github",
+            "href": "https://github.com/maurya22010",
+            "icon": "/images/github.svg",
+            "label": "Maurya Soni on GitHub",
+            "external": true
+        },
+        {
+            "key": "mail",
+            "href": "mailto:mauryasoni71@gmail.com",
+            "icon": "/images/mail.svg",
+            "label": "Email Maurya Soni",
+            "external": false
+        },
+        {
+            "key": "credly",
+            "href": "https://www.credly.com/users/mauryasoni/badges",
+            "icon": "/images/credly.svg",
+            "label": "Maurya Soni on Credly",
+            "external": true
+        }
+    ],
+    "navigation": [
+        {
+            "label": "Home",
+            "href": "/#banner",
+            "sectionId": "banner",
+            "isPage": false
+        },
+        {
+            "label": "About",
+            "href": "/#about",
+            "sectionId": "about",
+            "isPage": false
+        },
+        {
+            "label": "Projects",
+            "href": "/#projects",
+            "sectionId": "projects",
+            "isPage": false
+        },
+        {
+            "label": "Contact",
+            "href": "/contact-me",
+            "sectionId": "contact",
+            "isPage": true
+        }
+    ],
+    "banner": {
+        "greeting": "Hi I am",
+        "name": "Maurya Soni",
+        "role": "Frontend Engineer",
+        "ctaText": "Contact Me",
+        "ctaHref": "/contact-me",
+        "experienceLabel": "Experience",
+        "image": "/images/maurya-main-hero-image.png",
+        "imageAlt": "Maurya Soni — Frontend Engineer"
+    },
+    "about": {
+        "title": "About Me",
+        "description": "React.js, Next.js & TypeScript | Scalable Web Applications",
+        "paragraphs": [
+            "I'm a Frontend Engineer based in Ahmedabad, India, with {experience} years of experience building responsive web applications with React.js, Next.js, and TypeScript. I've worked on public-facing websites, user dashboards, and admin tools with a focus on performance, usability, and code quality.",
+            "My work includes building reusable components, integrating REST APIs, and developing subscription checkout, booking flows, and analytics dashboards. I use Redux Toolkit and Context API for state management, TanStack Query for data fetching and caching, Tailwind CSS for responsive UIs, Stripe for payments, and Socket.IO for real-time features.",
+            "With working knowledge of Node.js, Express.js, and MongoDB, I troubleshoot issues across the frontend and backend alongside QA and backend teams, and use AI-assisted tools to accelerate debugging before thoroughly reviewing and testing every change. I also hold a B.Tech in Information Technology from Charusat University (2024)."
+        ]
+    },
+    "skills": {
+        "title": "Skills",
+        "description": "Languages, frontend frameworks, backend technologies, databases, and ORMs I work with.",
+        "categories": [
+            {
+                "category": "Languages",
+                "skills": [
+                    {
+                        "name": "JavaScript (ES6+)",
+                        "image": "/images/js.png"
+                    },
+                    {
+                        "name": "TypeScript",
+                        "image": "/images/typescript.svg"
+                    },
+                    {
+                        "name": "HTML5",
+                        "image": "/images/html.png"
+                    },
+                    {
+                        "name": "CSS3",
+                        "image": "/images/css.png"
+                    }
+                ]
+            },
+            {
+                "category": "Frontend",
+                "skills": [
+                    {
+                        "name": "React.js",
+                        "image": "/images/react.png"
+                    },
+                    {
+                        "name": "Next.js",
+                        "image": "/images/nextjs.svg"
+                    },
+                    {
+                        "name": "Tailwind CSS",
+                        "image": "/images/tailwind-css.png"
+                    },
+                    {
+                        "name": "Bootstrap",
+                        "image": "/images/bootstrap.svg"
+                    },
+                    {
+                        "name": "Microfrontends",
+                        "image": "/images/microfrontends.svg"
+                    },
+                    {
+                        "name": "Responsive Design",
+                        "image": "/images/responsive-design.svg"
+                    }
+                ]
+            },
+            {
+                "category": "Backend",
+                "skills": [
+                    {
+                        "name": "Node.js",
+                        "image": "/images/node-js.png"
+                    },
+                    {
+                        "name": "Express.js",
+                        "image": "/images/express.svg"
+                    },
+                    {
+                        "name": "NestJS",
+                        "image": "/images/nestjs.svg"
+                    }
+                ]
+            },
+            {
+                "category": "Databases, Search & ORMs",
+                "skills": [
+                    {
+                        "name": "MongoDB",
+                        "image": "/images/mongodb.svg"
+                    },
+                    {
+                        "name": "MySQL",
+                        "image": "/images/mysql.svg"
+                    },
+                    {
+                        "name": "Elasticsearch",
+                        "image": "/images/elasticsearch.svg"
+                    },
+                    {
+                        "name": "Mongoose",
+                        "image": "/images/mongoose.svg"
+                    },
+                    {
+                        "name": "Sequelize",
+                        "image": "/images/sequelize.svg"
+                    }
+                ]
+            }
+        ]
+    },
+    "timeline": {
+        "title": "My Journey",
+        "description": "My educational background and professional experience so far.",
+        "items": [
+            {
+                "id": 1,
+                "title": "Krishaweb",
+                "description": "Frontend Developer ({experience} years) | May 2024 - Present. Built and maintained responsive websites, dashboards, and admin tools using React.js, Next.js, TypeScript, and Tailwind CSS—integrating REST APIs, Redux Toolkit, TanStack Query, Stripe, Socket.IO, SonarQube quality improvements, and Grafana Faro monitoring.",
+                "url": "https://www.krishaweb.com"
+            },
+            {
+                "id": 2,
+                "title": "Charusat University",
+                "description": "B.Tech in Information Technology | 2020 - 2024",
+                "url": "https://www.charusat.ac.in"
+            },
+            {
+                "id": 3,
+                "title": "Nirman High School, Vastrapur",
+                "description": "Higher Secondary Certificate (HSC) | 2018 - 2020",
+                "url": "https://nirmanhighschool.com"
+            },
+            {
+                "id": 4,
+                "title": "St. Kabir School, Drive-In (Old)",
+                "description": "Secondary School Certificate (SSC) | 2006 - 2018",
+                "url": "https://stkabir.com"
+            }
+        ]
+    },
+    "projects": {
+        "title": "Projects",
+        "description": "Some of the recent projects I've built to explore new ideas and technologies.",
+        "items": [
+            {
+                "title": "Freshly",
+                "schemaName": "Freshly — Recipe App",
+                "tech": "Next.js",
+                "image": "/images/freshly-image.png",
+                "link": "https://github.com/maurya22010/recipe-app",
+                "description": "A Next.js recipe discovery app featuring a clean, responsive UI. It utilizes static site generation for fast performance and SEO, allowing users to effortlessly browse, search, and save recipes.",
+                "schemaDescription": "A recipe discovery app built with Next.js. Users can browse, search, and save recipes with SSG for fast load times and strong SEO.",
+                "programmingLanguage": ["JavaScript", "Next.js", "React"]
+            },
+            {
+                "title": "Leave App",
+                "schemaName": "Leave App — Leave Management System",
+                "tech": "Mern Stack",
+                "image": "/images/leaveapp-image.png",
+                "link": "https://github.com/maurya22010/leave-mgmt-frontend",
+                "description": "A role-based MERN stack application for leave management. It streamlines the process for employees to request time off and for managers to review and approve them through an intuitive dashboard.",
+                "schemaDescription": "A leave management system built on the MERN Stack with role-based access control for employees and managers.",
+                "programmingLanguage": ["JavaScript", "React", "Node.js", "MongoDB"]
+            },
+            {
+                "title": "FoodMart",
+                "schemaName": "FoodMart — Food Delivery Platform",
+                "tech": "Mern Stack",
+                "image": "/images/foodmart-image.png",
+                "link": "https://github.com/maurya22010/foodmart-frontend",
+                "description": "A full-stack food delivery platform built with the MERN stack. It includes dynamic product listings, category filtering, and a complete shopping cart and checkout experience.",
+                "schemaDescription": "A food delivery platform built on the MERN Stack with product listings, cart management, and a full checkout flow.",
+                "programmingLanguage": ["JavaScript", "React", "Node.js", "MongoDB"]
+            }
+        ]
+    },
+    "pages": {
+        "home": {
+            "meta": {
+                "title": "Maurya Soni | Frontend Engineer",
+                "description": "Frontend Engineer with 2+ years of experience building scalable, responsive web applications, dashboards, and admin tools with React.js, Next.js, TypeScript, and Tailwind CSS.",
+                "keywords": "Frontend Engineer, Frontend Developer, React.js, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Bootstrap, Microfrontends, Responsive Design, Node.js, Express.js, NestJS, MongoDB, MySQL, Elasticsearch, Mongoose, Sequelize, Redux Toolkit, TanStack Query, Portfolio, Maurya Soni",
+                "og": {
+                    "title": "Maurya Soni | Frontend Engineer — React.js, Next.js & TypeScript",
+                    "description": "Explore the portfolio of Maurya Soni, a Frontend Engineer building scalable web applications, dashboards, and high-performance user interfaces.",
+                    "image": "/images/maurya-main-hero-image.png"
+                }
+            }
+        },
+        "contact": {
+            "title": "Contact Me",
+            "description": "Have a project in mind or just want to say hi? I'd love to hear from you.",
+            "meta": {
+                "title": "Contact Maurya Soni | Frontend Engineer",
+                "description": "Get in touch with Maurya Soni, Frontend Engineer specializing in React.js, Next.js, and TypeScript, for collaboration, freelance inquiries, or web application projects.",
+                "keywords": "contact Maurya Soni, hire frontend engineer, hire React Next.js TypeScript developer, collaboration, get in touch",
+                "og": {
+                    "title": "Contact Maurya Soni | Frontend Engineer",
+                    "description": "Reach out to Maurya Soni, Frontend Engineer based in Ahmedabad, for collaboration or scalable web application inquiries.",
+                    "image": "/images/maurya-main-hero-image.png"
+                }
+            },
+            "schema": {
+                "name": "Contact Maurya Soni",
+                "description": "Get in touch with Maurya Soni, Frontend Engineer specializing in React.js, Next.js, and TypeScript, for collaboration or inquiries."
+            }
+        },
+        "thankYou": {
+            "title": "Thank You!",
+            "description": "We appreciate your submission. We'll get back to you shortly.",
+            "linkText": "Return to Home",
+            "linkUrl": "/",
+            "meta": {
+                "title": "Thank You | Maurya Soni",
+                "description": "Thank you for getting in touch! Your message has been received.",
+                "keywords": "thank you, form submitted, message received",
+                "og": {
+                    "title": "Thank You | Maurya Soni",
+                    "description": "Your message has been received.",
+                    "image": "/images/maurya-main-hero-image.png"
+                }
+            }
+        },
+        "notFound": {
+            "title": "404",
+            "description": "The page you are looking for is missing or removed.",
+            "linkText": "Go to Home Page",
+            "linkUrl": "/",
+            "meta": {
+                "title": "404 - Page Not Found | Maurya Soni",
+                "description": "The page you are looking for does not exist. It may have been moved or deleted. Explore other useful pages on our website.",
+                "keywords": "404 error, page not found, missing page, broken link",
+                "og": {
+                    "title": "404 - Page Not Found",
+                    "description": "Oops! The page you're looking for cannot be found. Visit our homepage to continue browsing.",
+                    "image": "/images/maurya-main-hero-image.png"
+                }
+            }
+        },
+        "serverError": {
+            "title": "500",
+            "description": "Oops! Something went wrong on our end. Please try again later.",
+            "meta": {
+                "title": "500 - Server Error | Maurya Soni",
+                "description": "Something went wrong on our side. Please try again later or contact support if the issue persists.",
+                "keywords": "500 error, server error, internal server error",
+                "og": {
+                    "title": "500 - Internal Server Error",
+                    "description": "An unexpected error occurred on the server. We are working to fix it as soon as possible.",
+                    "image": "/images/maurya-main-hero-image.png"
+                }
+            }
+        }
+    },
+    "seo": {
+        "personDescription": "Frontend Engineer with 2+ years of experience building scalable, responsive web applications, user dashboards, and admin tools with React.js, Next.js, TypeScript, and Tailwind CSS.",
+        "worksFor": {
+            "name": "Krishaweb",
+            "url": "https://www.krishaweb.com"
+        },
+        "alumniOf": [
+            {
+                "name": "Charusat University",
+                "url": "https://www.charusat.ac.in"
+            }
+        ],
+        "credentials": [
+            {
+                "name": "AWS Certified Cloud Practitioner",
+                "recognizedBy": {
+                    "name": "Amazon Web Services (AWS)"
+                }
+            },
+            {
+                "name": "Verified Certifications",
+                "recognizedBy": {
+                    "name": "Credly",
+                    "url": "https://www.credly.com"
+                },
+                "url": "https://www.credly.com/users/mauryasoni/badges"
+            }
+        ],
+        "knowsAbout": [
+            "JavaScript (ES6+)",
+            "TypeScript",
+            "HTML5",
+            "CSS3",
+            "React.js",
+            "Next.js",
+            "Tailwind CSS",
+            "Bootstrap",
+            "Microfrontends",
+            "Responsive Design",
+            "Redux Toolkit",
+            "TanStack Query",
+            "Context API",
+            "REST API Integration",
+            "Stripe",
+            "Socket.IO",
+            "Node.js",
+            "Express.js",
+            "NestJS",
+            "MongoDB",
+            "MySQL",
+            "Elasticsearch",
+            "Mongoose",
+            "Sequelize",
+            "Grafana Faro",
+            "SonarQube"
+        ]
+    }
+}

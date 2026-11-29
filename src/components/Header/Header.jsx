@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useState, useEffect, useRef } from 'react';
+import siteData from 'components/data/siteData.json';
 
 const Header = () => {
     const router = useRouter();
@@ -9,6 +10,7 @@ const Header = () => {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [activeSection, setActiveSection] = useState('');
     const menuRef = useRef(null);
+    const { site, navigation } = siteData;
 
     useEffect(() => {
         document.body.style.overflow = mobileOpen ? 'hidden' : 'auto';
@@ -39,13 +41,16 @@ const Header = () => {
     };
 
     useEffect(() => {
+        const sectionIds = navigation
+            .filter((item) => !item.isPage)
+            .map((item) => item.sectionId);
+
         const handleScroll = () => {
             if (pathname !== '/') return;
 
-            const sections = ['banner', 'about', 'projects'];
             let found = false;
 
-            for (const sectionId of sections) {
+            for (const sectionId of sectionIds) {
                 const element = document.getElementById(sectionId);
                 if (element) {
                     const rect = element.getBoundingClientRect();
@@ -64,7 +69,7 @@ const Header = () => {
 
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
-    }, [pathname]);
+    }, [pathname, navigation]);
 
     const navLinkClass = (section) =>
         `text-xl font-medium transition ${
@@ -72,6 +77,35 @@ const Header = () => {
                 ? 'text-primary'
                 : 'text-grey hover:text-primary'
         }`;
+
+    const renderNavItems = (isMobile = false) =>
+        navigation.map((item) => (
+            <li key={item.sectionId}>
+                {item.isPage ? (
+                    <Link
+                        href={item.href}
+                        className={`text-xl font-medium transition ${
+                            pathname === item.href
+                                ? 'text-primary'
+                                : 'text-grey hover:text-primary'
+                        }`}
+                        onClick={
+                            isMobile ? () => setMobileOpen(false) : undefined
+                        }
+                    >
+                        {item.label}
+                    </Link>
+                ) : (
+                    <a
+                        href={item.href}
+                        onClick={(e) => scrollToSection(e, item.sectionId)}
+                        className={navLinkClass(item.sectionId)}
+                    >
+                        {item.label}
+                    </a>
+                )}
+            </li>
+        ));
 
     return (
         <div className="relative z-20 h-[68px]">
@@ -82,7 +116,7 @@ const Header = () => {
                             href="/"
                             className="text-primary font-bold text-3xl min-h-[48px] flex items-center"
                         >
-                            MS
+                            {site.brandInitials}
                         </Link>
 
                         <div className="flex items-center gap-4 md:gap-8">
@@ -99,6 +133,7 @@ const Header = () => {
                                     viewBox="0 0 24 24"
                                     fill="none"
                                 >
+                                    <title>Open menu</title>
                                     <g clipPath="url(#clip0_431_73)">
                                         <path
                                             d="M4 6H20"
@@ -137,51 +172,7 @@ const Header = () => {
                             {/* Desktop nav */}
                             <nav className="hidden md:block">
                                 <ul className="flex gap-14 items-center">
-                                    <li>
-                                        <a
-                                            href="/#banner"
-                                            onClick={(e) =>
-                                                scrollToSection(e, 'banner')
-                                            }
-                                            className={navLinkClass('banner')}
-                                        >
-                                            Home
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a
-                                            href="/#about"
-                                            onClick={(e) =>
-                                                scrollToSection(e, 'about')
-                                            }
-                                            className={navLinkClass('about')}
-                                        >
-                                            About
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a
-                                            href="/#projects"
-                                            onClick={(e) =>
-                                                scrollToSection(e, 'projects')
-                                            }
-                                            className={navLinkClass('projects')}
-                                        >
-                                            Projects
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <Link
-                                            href="/contact-me"
-                                            className={`text-xl font-medium transition ${
-                                                pathname === '/contact-me'
-                                                    ? 'text-primary'
-                                                    : 'text-grey hover:text-primary'
-                                            }`}
-                                        >
-                                            Contact
-                                        </Link>
-                                    </li>
+                                    {renderNavItems(false)}
                                 </ul>
                             </nav>
                         </div>
@@ -205,6 +196,7 @@ const Header = () => {
                                             viewBox="0 0 24 24"
                                             fill="none"
                                         >
+                                            <title>Close menu</title>
                                             <g clipPath="url(#clip0_431_84)">
                                                 <path
                                                     d="M18 6L6 18"
@@ -236,63 +228,7 @@ const Header = () => {
 
                                 <nav>
                                     <ul className="flex flex-col gap-y-6">
-                                        <li>
-                                            <a
-                                                href="/#banner"
-                                                onClick={(e) =>
-                                                    scrollToSection(e, 'banner')
-                                                }
-                                                className={navLinkClass(
-                                                    'banner',
-                                                )}
-                                            >
-                                                Home
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a
-                                                href="/#about"
-                                                onClick={(e) =>
-                                                    scrollToSection(e, 'about')
-                                                }
-                                                className={navLinkClass(
-                                                    'about',
-                                                )}
-                                            >
-                                                About
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a
-                                                href="/#projects"
-                                                onClick={(e) =>
-                                                    scrollToSection(
-                                                        e,
-                                                        'projects',
-                                                    )
-                                                }
-                                                className={navLinkClass(
-                                                    'projects',
-                                                )}
-                                            >
-                                                Projects
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <Link
-                                                href="/contact-me"
-                                                className={`text-xl font-medium transition ${
-                                                    pathname === '/contact-me'
-                                                        ? 'text-primary'
-                                                        : 'text-grey hover:text-primary'
-                                                }`}
-                                                onClick={() =>
-                                                    setMobileOpen(false)
-                                                }
-                                            >
-                                                Contact
-                                            </Link>
-                                        </li>
+                                        {renderNavItems(true)}
                                     </ul>
                                 </nav>
                             </div>

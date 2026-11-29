@@ -1,30 +1,20 @@
 import CommonHead from 'components/components/CommonHead/CommonHead';
 import StatusSection from 'components/components/StatusSection/StatusSection';
 import Head from 'next/head';
+import siteData from 'components/data/siteData.json';
 
 const SomethingWentWrongPage = () => {
-    const meta500 = {
-        title: '500 - Server Error | Maurya Soni',
-        description:
-            'Something went wrong on our side. Please try again later or contact support if the issue persists.',
-        keywords: '500 error, server error, internal server error',
-        og: {
-            title: '500 - Internal Server Error',
-            description:
-                'An unexpected error occurred on the server. We are working to fix it as soon as possible.',
-            image: '/images/maurya-main-hero-image.png',
-        },
-    };
+    const { serverError } = siteData.pages;
 
     return (
         <>
             <Head>
                 <meta name="robots" content="noindex, nofollow" />
             </Head>
-            <CommonHead metaData={meta500} />
+            <CommonHead metaData={serverError.meta} />
             <StatusSection
-                title="500"
-                description="Oops! Something went wrong on our end. Please try again later."
+                title={serverError.title}
+                description={serverError.description}
             />
         </>
     );
