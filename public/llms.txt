@@ -2,110 +2,44 @@
 
 > Maurya Soni is a Frontend Engineer based in Ahmedabad, India, with 2+ years of experience building scalable, responsive web applications with React.js, Next.js, and TypeScript.
 
-## Headline
+Maurya Soni works across public-facing websites, user dashboards, and admin tools with a focus on performance, usability, and code quality. His experience includes building reusable components, forms, and data tables, integrating REST APIs, and delivering subscription checkout, booking flows, and analytics dashboards using Redux Toolkit, Context API, TanStack Query, Tailwind CSS, Stripe, and Socket.IO, alongside working knowledge of Node.js, Express.js, NestJS, MongoDB, MySQL, Elasticsearch, Mongoose, and Sequelize, SonarQube code quality practices, and Grafana Faro monitoring.
 
-Frontend Engineer | React.js, Next.js & TypeScript | Scalable Web Applications
+## Site Pages
 
-## Summary
+- [Home](https://portfolio-maurya-soni.vercel.app/): Portfolio overview, introduction, skills, journey, and featured projects
+- [About](https://portfolio-maurya-soni.vercel.app/#about): Summary of experience as a Frontend Engineer in Ahmedabad, India
+- [Skills](https://portfolio-maurya-soni.vercel.app/#skills): Languages, frontend, backend, databases, search, and ORMs
+- [My Journey](https://portfolio-maurya-soni.vercel.app/#timeline): Work experience and educational background
+- [Projects](https://portfolio-maurya-soni.vercel.app/#projects): Selected portfolio projects and source repositories
+- [Contact](https://portfolio-maurya-soni.vercel.app/contact-me/): Contact form for collaboration and project inquiries
+- [Sitemap](https://portfolio-maurya-soni.vercel.app/sitemap.xml): XML sitemap of indexable pages
 
-Maurya Soni is a Frontend Engineer with 2+ years of experience building responsive web applications across public-facing websites, user dashboards, and admin tools, with a strong focus on performance, usability, and code quality.
+## Projects
 
-His work includes building reusable components, forms, and data tables (with validation, filtering, sorting, and pagination), integrating REST APIs, and developing features such as subscription checkout, booking flows, and analytics dashboards. He uses Redux Toolkit and Context API for state management, TanStack Query for data fetching and caching, Tailwind CSS for responsive UI development, Stripe for payments, and Socket.IO for real-time features. He also has working knowledge of Node.js, Express.js, and MongoDB to understand API behavior and debug issues across the frontend and backend, improves code quality with SonarQube, monitors frontend errors with Grafana Faro, and leverages AI-assisted development tools alongside thorough review and testing.
+- [Freshly — Recipe App](https://github.com/maurya22010/recipe-app): Next.js recipe discovery application using static site generation for fast load times and SEO, allowing users to browse, search, and save recipes.
+- [Leave App — Leave Management System](https://github.com/maurya22010/leave-mgmt-frontend): MERN stack leave management application with role-based workflows for employees and managers.
+- [FoodMart — Food Delivery Platform](https://github.com/maurya22010/foodmart-frontend): Full-stack MERN food delivery platform with product listings, category filtering, cart management, and checkout flow.
 
-## Location
+## Experience & Education
 
-Ahmedabad, India
+- [Krishaweb](https://www.krishaweb.com): Frontend Developer (May 2024 - Present) — Built and maintained responsive websites, dashboards, and admin tools using React.js, Next.js, TypeScript, Tailwind CSS, Redux Toolkit, TanStack Query, Stripe, Socket.IO, SonarQube, and Grafana Faro.
+- [Charusat University](https://www.charusat.ac.in): B.Tech in Information Technology (2020 - 2024).
+- [Nirman High School, Vastrapur](https://nirmanhighschool.com): Higher Secondary Certificate (HSC, 2018 - 2020).
+- [St. Kabir School, Drive-In](https://stkabir.com): Secondary School Certificate (SSC, 2006 - 2018).
 
-## Current Role
+## Skills & Credentials
 
-- Frontend Developer at Krishaweb
-- Start date: May 2024 - Present
-- Focus:
-  - Built and maintained responsive websites and dashboards using React.js, Next.js, TypeScript, and Tailwind CSS
-  - Developed reusable components, forms, and data tables with validation, filtering, sorting, and pagination
-  - Integrated REST APIs and managed application state and server data with Redux Toolkit, Context API, and TanStack Query
-  - Integrated Stripe payments and implemented real-time features using Socket.IO
-  - Improved code quality by resolving SonarQube findings, reducing duplication, and removing unused code; integrated Grafana Faro for frontend error monitoring
-  - Collaborated with designers, backend developers, and QA to deliver features, resolve bugs, and verify fixes across user workflows
+- Languages: JavaScript (ES6+), TypeScript, HTML5, CSS3
+- Frontend: React.js, Next.js, Tailwind CSS, Bootstrap, Microfrontends, Responsive Design, Redux Toolkit, TanStack Query, Context API
+- Backend & Integrations: Node.js, Express.js, NestJS, REST API Integration, Stripe, Socket.IO
+- Databases, Search & ORMs: MongoDB, MySQL, Elasticsearch, Mongoose, Sequelize
+- Code Quality & Monitoring: Grafana Faro, SonarQube
+- Honors: On the Spot Award (Krishaweb)
+- [Credly Badges](https://www.credly.com/users/mauryasoni/badges): Verified certifications including AWS Certified Cloud Practitioner (Amazon Web Services)
 
-## Core Skills
+## Optional
 
-### Languages
-- JavaScript (ES6+)
-- TypeScript
-- HTML5
-- CSS3
-
-### Frontend
-- React.js
-- Next.js
-- Tailwind CSS
-- Bootstrap
-- Microfrontends
-- Responsive Design
-- Redux Toolkit
-- TanStack Query
-- Context API
-
-### Backend & Integrations
-- Node.js
-- Express.js
-- NestJS
-- REST API Integration
-- Stripe
-- Socket.IO
-
-### Databases, Search & ORMs
-- MongoDB
-- MySQL
-- Elasticsearch
-- Mongoose
-- Sequelize
-
-### Code Quality & Monitoring
-- Grafana Faro
-- SonarQube
-
-## Certifications & Honors
-
-- AWS Certified Cloud Practitioner (Amazon Web Services)
-- On the Spot Award (Krishaweb)
-
-## Education
-
-- B.Tech in Information Technology, Charusat University, 2020-2024
-- Higher Secondary Certificate (HSC), Nirman High School, Vastrapur, 2018-2020
-- Secondary School Certificate (SSC), St. Kabir School, Drive-In, 2006-2018
-
-## Selected Projects
-
-### Freshly
-
-A recipe discovery application built with Next.js. It features a clean responsive interface, recipe browsing and search, saved items, and a performance-oriented setup using static site generation.
-
-Repository: https://github.com/maurya22010/recipe-app
-
-### Leave App
-
-A MERN stack leave management system with role-based workflows. Employees can submit leave requests and managers can review, approve, or reject them through a structured dashboard experience.
-
-Repository: https://github.com/maurya22010/leave-mgmt-frontend
-
-### FoodMart
-
-A MERN stack food delivery platform with product listings, category filtering, cart management, and checkout flow for an end-to-end ordering experience.
-
-Repository: https://github.com/maurya22010/foodmart-frontend
-
-## Profiles and Contact
-
-- Email: mauryasoni71@gmail.com
-- LinkedIn: https://www.linkedin.com/in/mauryasoni
-- GitHub: https://github.com/maurya22010
-- Credly: https://www.credly.com/users/mauryasoni/badges
-- Instagram: https://www.instagram.com/_mauryasoni_
-- Portfolio: https://portfolio-maurya-soni.vercel.app/
-
-## Usage Notes
-
-This file is intended to help language models, AI agents, and automated readers understand the portfolio owner, technical background, and major project work at a glance.
+- [LinkedIn](https://www.linkedin.com/in/mauryasoni): Professional profile and career updates
+- [GitHub](https://github.com/maurya22010): Public code repositories
+- [Instagram](https://www.instagram.com/_mauryasoni_): Personal social profile
+- [Email](mailto:mauryasoni71@gmail.com): Direct email contact
