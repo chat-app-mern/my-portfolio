@@ -1,20 +1,22 @@
 import CommonHead from 'components/components/CommonHead/CommonHead';
 import StatusSection from 'components/components/StatusSection/StatusSection';
-import Head from 'next/head';
-import siteData from 'components/data/siteData.json';
+import { useSiteData } from 'components/context/SiteDataContext';
 
 const SomethingWentWrongPage = () => {
+    const siteData = useSiteData();
     const { serverError } = siteData.pages;
 
     return (
         <>
-            <Head>
-                <meta name="robots" content="noindex, nofollow" />
-            </Head>
-            <CommonHead metaData={serverError.meta} />
+            <CommonHead metaData={serverError.meta} noIndex={true} />
             <StatusSection
+                badge={serverError.badge}
                 title={serverError.title}
                 description={serverError.description}
+                link={true}
+                linkText={serverError.linkText}
+                linkUrl={serverError.linkUrl}
+                secondaryLink={true}
             />
         </>
     );

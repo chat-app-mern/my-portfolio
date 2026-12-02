@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /thank-you
 
 # Sitemaps
 Sitemap: https://portfolio-maurya-soni.vercel.app/sitemap.xml

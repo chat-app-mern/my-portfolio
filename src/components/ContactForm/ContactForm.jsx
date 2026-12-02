@@ -41,7 +41,6 @@ const ContactForm = () => {
         try {
             const token = await executeRecaptcha('contact_form');
 
-            // Create FormData with all fields
             const formData = new FormData();
             formData.append('name', data.name);
             formData.append('email', data.email);
@@ -49,7 +48,6 @@ const ContactForm = () => {
             formData.append('message', data.message);
             formData.append('token', token);
 
-            // First, verify reCAPTCHA using FormData
             const verifyResponse = await fetch('/api/verify-recaptcha', {
                 method: 'POST',
                 body: formData,
@@ -66,7 +64,6 @@ const ContactForm = () => {
                 return;
             }
 
-            // If reCAPTCHA succeeds, call the contact API with the same FormData
             const response = await fetch('/api/contact', {
                 method: 'POST',
                 body: formData,
@@ -83,7 +80,6 @@ const ContactForm = () => {
                 return;
             }
 
-            // Handle field-specific errors from backend
             if (result.errors && typeof result.errors === 'object') {
                 Object.keys(result.errors).forEach((field) => {
                     const fieldName = field.toLowerCase();
@@ -116,58 +112,87 @@ const ContactForm = () => {
         }
     };
 
+    const messageLength = watch('message')?.length || 0;
+
     return (
-        <div
-            className="w-full max-w-[500px] mx-auto"
-            data-aos="fade-up"
-            data-aos-delay="400"
-        >
+        <div className="surface-card p-6 sm:p-8">
+            <h3 className="text-xl sm:text-2xl font-bold text-white pb-1">
+                Send a Message
+            </h3>
+            <p className="text-sm text-grey pb-6">
+                Fill out the form below and I&apos;ll get back to you as soon as
+                possible.
+            </p>
+
             <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="flex flex-col gap-7 flex-wrap"
+                className="flex flex-col gap-5"
             >
-                <div className="w-full">
-                    <input
-                        type="text"
-                        placeholder="Name*"
-                        className={`form-control ${
-                            errors.name
-                                ? 'border-red-500 focus:border-red-500'
-                                : ''
-                        }`}
-                        {...register('name')}
-                        disabled={isSubmitting}
-                    />
-                    {errors.name && (
-                        <p className="text-red-500 text-sm mt-2 font-medium">
-                            {errors.name.message}
-                        </p>
-                    )}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label
+                            htmlFor="contact-name"
+                            className="block text-sm font-semibold text-lightGrey mb-2"
+                        >
+                            Name <span className="text-primary">*</span>
+                        </label>
+                        <input
+                            id="contact-name"
+                            type="text"
+                            placeholder="Your name"
+                            className={`form-control ${
+                                errors.name
+                                    ? 'border-red-500 focus:border-red-500'
+                                    : ''
+                            }`}
+                            {...register('name')}
+                            disabled={isSubmitting}
+                        />
+                        {errors.name && (
+                            <p className="text-red-500 text-xs sm:text-sm mt-1.5 font-medium">
+                                {errors.name.message}
+                            </p>
+                        )}
+                    </div>
+
+                    <div>
+                        <label
+                            htmlFor="contact-email"
+                            className="block text-sm font-semibold text-lightGrey mb-2"
+                        >
+                            Email <span className="text-primary">*</span>
+                        </label>
+                        <input
+                            id="contact-email"
+                            type="email"
+                            placeholder="you@example.com"
+                            className={`form-control ${
+                                errors.email
+                                    ? 'border-red-500 focus:border-red-500'
+                                    : ''
+                            }`}
+                            {...register('email')}
+                            disabled={isSubmitting}
+                        />
+                        {errors.email && (
+                            <p className="text-red-500 text-xs sm:text-sm mt-1.5 font-medium">
+                                {errors.email.message}
+                            </p>
+                        )}
+                    </div>
                 </div>
 
-                <div className="w-full">
+                <div>
+                    <label
+                        htmlFor="contact-subject"
+                        className="block text-sm font-semibold text-lightGrey mb-2"
+                    >
+                        Subject <span className="text-primary">*</span>
+                    </label>
                     <input
-                        type="email"
-                        placeholder="Email*"
-                        className={`form-control ${
-                            errors.email
-                                ? 'border-red-500 focus:border-red-500'
-                                : ''
-                        }`}
-                        {...register('email')}
-                        disabled={isSubmitting}
-                    />
-                    {errors.email && (
-                        <p className="text-red-500 text-sm mt-2 font-medium">
-                            {errors.email.message}
-                        </p>
-                    )}
-                </div>
-
-                <div className="w-full">
-                    <input
+                        id="contact-subject"
                         type="text"
-                        placeholder="Subject*"
+                        placeholder="Project inquiry, collaboration, or role"
                         className={`form-control ${
                             errors.subject
                                 ? 'border-red-500 focus:border-red-500'
@@ -177,44 +202,57 @@ const ContactForm = () => {
                         disabled={isSubmitting}
                     />
                     {errors.subject && (
-                        <p className="text-red-500 text-sm mt-2 font-medium">
+                        <p className="text-red-500 text-xs sm:text-sm mt-1.5 font-medium">
                             {errors.subject.message}
                         </p>
                     )}
                 </div>
 
-                <div className="w-full">
+                <div>
+                    <label
+                        htmlFor="contact-message"
+                        className="block text-sm font-semibold text-lightGrey mb-2"
+                    >
+                        Message <span className="text-primary">*</span>
+                    </label>
                     <textarea
+                        id="contact-message"
                         className={`form-control text-area ${
                             errors.message
                                 ? 'border-red-500 focus:border-red-500'
                                 : ''
                         }`}
-                        placeholder="Message*"
+                        placeholder="Tell me a little about your project or question..."
                         rows="5"
                         {...register('message')}
                         disabled={isSubmitting}
                     ></textarea>
-                    <div className="flex justify-between items-start mt-2">
+                    <div className="flex justify-between items-start mt-1.5">
                         <div className="flex-1">
                             {errors.message && (
-                                <p className="text-red-500 text-sm font-medium">
+                                <p className="text-red-500 text-xs sm:text-sm font-medium">
                                     {errors.message.message}
                                 </p>
                             )}
                         </div>
-                        <p className="text-sm text-grey ml-2">
-                            {watch('message')?.length || 0}/1000
+                        <p
+                            className={`text-xs ml-2 ${
+                                messageLength > 900
+                                    ? 'text-primary font-semibold'
+                                    : 'text-grey'
+                            }`}
+                        >
+                            {messageLength}/1000
                         </p>
                     </div>
                 </div>
 
-                <div className="w-full">
+                <div className="pt-2">
                     <button
                         type="submit"
-                        className={`btn outline w-full ${
+                        className={`btn primary w-full ${
                             isSubmitting
-                                ? 'cursor-not-allowed pointer-events-none opacity-70'
+                                ? 'cursor-not-allowed pointer-events-none opacity-75'
                                 : ''
                         }`}
                         disabled={isSubmitting}
@@ -234,7 +272,7 @@ const ContactForm = () => {
                                 <span>.</span>
                             </span>
                         ) : (
-                            'SUBMIT'
+                            'Send Message'
                         )}
                     </button>
                 </div>

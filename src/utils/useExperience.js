@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react';
-import siteData from 'components/data/siteData.json';
+import { useSiteData } from 'components/context/SiteDataContext';
 import calculateExperience from 'components/utils/calculateExperience';
 
 export default function useExperience() {
-    const [experience, setExperience] = useState(
-        siteData.site.defaultExperience,
-    );
+    const { site } = useSiteData();
+    const [experience, setExperience] = useState(site.defaultExperience);
 
     useEffect(() => {
-        setExperience(calculateExperience(siteData.site.experienceStartDate));
-    }, []);
+        setExperience(calculateExperience(site.experienceStartDate));
+    }, [site.experienceStartDate]);
 
     return experience;
 }

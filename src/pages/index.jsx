@@ -4,9 +4,11 @@ import SkillsSection from 'components/sections/SkillsSection/SkillsSection';
 import TimelineSection from 'components/sections/TimelineSection/TimelineSection';
 import ProjectsSection from 'components/sections/ProjectsSection/ProjectsSection';
 import CommonHead from 'components/components/CommonHead/CommonHead';
-import siteData from 'components/data/siteData.json';
+import { useSiteData } from 'components/context/SiteDataContext';
 
 export default function HomePage() {
+    const siteData = useSiteData();
+
     return (
         <>
             <CommonHead metaData={siteData.pages.home.meta} />
@@ -20,8 +22,13 @@ export default function HomePage() {
 }
 
 export async function getStaticProps() {
+    const { readSiteDataFromDisk } = await import(
+        'components/utils/siteDataServer'
+    );
     return {
-        props: {},
+        props: {
+            siteData: readSiteDataFromDisk(),
+        },
         revalidate: 3600,
     };
 }

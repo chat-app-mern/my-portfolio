@@ -1,23 +1,22 @@
 import CommonHead from 'components/components/CommonHead/CommonHead';
 import StatusSection from 'components/components/StatusSection/StatusSection';
-import Head from 'next/head';
-import siteData from 'components/data/siteData.json';
+import { useSiteData } from 'components/context/SiteDataContext';
 
 const NotFound = () => {
+    const siteData = useSiteData();
     const { notFound } = siteData.pages;
 
     return (
         <>
-            <Head>
-                <meta name="robots" content="noindex, nofollow" />
-            </Head>
-            <CommonHead metaData={notFound.meta} />
+            <CommonHead metaData={notFound.meta} noIndex={true} />
             <StatusSection
+                badge={notFound.badge}
                 title={notFound.title}
                 description={notFound.description}
                 link={true}
                 linkText={notFound.linkText}
                 linkUrl={notFound.linkUrl}
+                secondaryLink={true}
             />
         </>
     );
