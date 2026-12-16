@@ -181,7 +181,7 @@
                     },
                     {
                         "name": "Backend & API Integration",
-                        "detail": "Working knowledge of Node.js, Express.js, Python, FastAPI, and SQLAlchemy for REST APIs and cross-stack debugging"
+                        "detail": "Working knowledge of Node.js, Express.js, Python, FastAPI, SQLAlchemy, and microservices for REST APIs and cross-stack debugging"
                     }
                 ]
             },
@@ -286,6 +286,10 @@
                     {
                         "name": "FastAPI",
                         "image": "/images/fastapi.svg"
+                    },
+                    {
+                        "name": "Microservices",
+                        "image": "/images/microservices.svg"
                     }
                 ]
             },
@@ -560,6 +564,7 @@
             "Express.js",
             "NestJS",
             "FastAPI",
+            "Microservices",
             "MongoDB",
             "MySQL",
             "Elasticsearch",
