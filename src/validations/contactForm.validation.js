@@ -1,35 +1,28 @@
 import { z } from 'zod';
 
 const NAME_PATTERN = /^[a-zA-Z\s'-]+$/;
-const SQL_INJECTION_PATTERN =
-    /(\b(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE|ALTER|EXEC|EXECUTE|UNION|SCRIPT|JAVASCRIPT|ONERROR|ONLOAD)\b|--|;|'|"|<|>|\\|\*|\/\*|\*\/)/i;
+const DANGEROUS_SQL_PATTERN =
+    /(\b(UNION\s+SELECT|SELECT\s+\*\s+FROM|INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|DROP\s+(TABLE|DATABASE)|ALTER\s+TABLE|EXEC(\s|\()+|EXECUTE(\s|\()+)\b|--|\/\*|\*\/)/i;
 const XSS_PATTERN =
-    /(<script|<iframe|javascript:|onerror=|onload=|<img|<object|<embed)/i;
+    /(<script\b|<iframe\b|javascript:|onerror\s*=|onload\s*=|<img\b|<object\b|<embed\b|<[^>]+>)/i;
 
-const sanitizeString = (value, fieldName) => {
-    if (SQL_INJECTION_PATTERN.test(value)) {
-        throw new Error(`${fieldName} contains invalid characters`);
-    }
-    if (XSS_PATTERN.test(value)) {
-        throw new Error(`${fieldName} contains invalid content`);
-    }
-    return true;
-};
+const isSafeInput = (value) =>
+    !DANGEROUS_SQL_PATTERN.test(value) && !XSS_PATTERN.test(value);
 
 export const contactFormSchema = z.object({
     name: z
         .string({ required_error: 'Please enter your name' })
         .trim()
         .min(1, 'Please enter your name')
-        .min(2, 'Name should be at least 2 characters long')
-        .max(50, 'Name is too long. Please keep it under 50 characters')
+        .min(2, 'Name must be at least 2 characters long')
+        .max(50, 'Name must be under 50 characters')
         .regex(
             NAME_PATTERN,
             'Please use only letters, spaces, hyphens, and apostrophes in your name',
         )
-        .refine((val) => sanitizeString(val, 'Name'), {
+        .refine(isSafeInput, {
             message:
-                'Your name contains characters that are not allowed. Please remove any special symbols',
+                'Your name contains disallowed characters or HTML tags. Please remove them',
         }),
 
     email: z
@@ -39,8 +32,8 @@ export const contactFormSchema = z.object({
         .email(
             "This doesn't look like a valid email address. Please check and try again",
         )
-        .max(100, 'Email address is too long. Please use a shorter one')
-        .refine((val) => sanitizeString(val, 'Email'), {
+        .max(100, 'Email address must be under 100 characters')
+        .refine(isSafeInput, {
             message: 'Email contains characters that are not allowed',
         })
         .toLowerCase(),
@@ -51,12 +44,12 @@ export const contactFormSchema = z.object({
         .min(1, 'Please enter a subject')
         .min(
             5,
-            'Subject should be at least 5 characters to help us understand your message',
+            'Subject must be at least 5 characters so we understand your inquiry',
         )
-        .max(100, 'Subject is too long. Please keep it under 100 characters')
-        .refine((val) => sanitizeString(val, 'Subject'), {
+        .max(100, 'Subject must be under 100 characters')
+        .refine(isSafeInput, {
             message:
-                'Subject contains characters that are not allowed. Please remove any special symbols',
+                'Subject contains disallowed characters or HTML tags. Please remove them',
         }),
 
     message: z
@@ -65,28 +58,26 @@ export const contactFormSchema = z.object({
         .min(1, 'Please enter your message')
         .min(
             20,
-            'Please provide more details. Your message should be at least 20 characters',
+            'Please provide a bit more detail (at least 20 characters)',
         )
-        .max(
-            1000,
-            'Your message is too long. Please keep it under 1000 characters',
-        )
-        .refine((val) => sanitizeString(val, 'Message'), {
+        .max(1000, 'Your message must be under 1000 characters')
+        .refine(isSafeInput, {
             message:
-                'Your message contains content that is not allowed. Please remove any special symbols or code',
+                'Your message contains disallowed script or HTML tags. Please remove them',
         }),
 });
 
 export const contactFormServerSchema = contactFormSchema.extend({
     name: z
-        .string()
-        .min(2)
-        .max(50)
-        .regex(NAME_PATTERN)
-        .refine((val) => {
-            const trimmed = val.trim();
-            if (trimmed.length < 2) return false;
-            if (/\s{3,}/.test(trimmed)) return false;
-            return sanitizeString(trimmed, 'Name');
+        .string({ required_error: 'Please enter your name' })
+        .trim()
+        .min(2, 'Name must be at least 2 characters long')
+        .max(50, 'Name must be under 50 characters')
+        .regex(
+            NAME_PATTERN,
+            'Please use only letters, spaces, hyphens, and apostrophes in your name',
+        )
+        .refine((val) => !/\s{3,}/.test(val) && isSafeInput(val), {
+            message: 'Please enter a valid name without excessive spaces',
         }),
 });

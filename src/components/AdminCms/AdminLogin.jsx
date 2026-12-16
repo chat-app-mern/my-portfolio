@@ -1,36 +1,59 @@
 import { useState } from 'react';
 import Link from 'next/link';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { adminLoginSchema } from 'components/validations/adminLogin.validation';
 
 export default function AdminLogin({ onSuccess }) {
-    const [username, setUsername] = useState('');
-    const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
-    const [error, setError] = useState('');
-    const [loading, setLoading] = useState(false);
+    const [serverError, setServerError] = useState('');
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError('');
-        setLoading(true);
+    const {
+        register,
+        handleSubmit,
+        setError,
+        formState: { errors, isSubmitting },
+    } = useForm({
+        resolver: zodResolver(adminLoginSchema),
+        mode: 'onSubmit',
+        reValidateMode: 'onChange',
+        defaultValues: {
+            username: '',
+            password: '',
+        },
+    });
+
+    const onSubmit = async (data) => {
+        setServerError('');
 
         try {
             const res = await fetch('/api/admin/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, password }),
+                body: JSON.stringify(data),
             });
             const result = await res.json();
 
             if (!res.ok || !result.success) {
-                setError(result.message || 'Invalid credentials');
-                setLoading(false);
+                if (result.errors && typeof result.errors === 'object') {
+                    Object.entries(result.errors).forEach(([field, msg]) => {
+                        if (['username', 'password'].includes(field)) {
+                            setError(field, {
+                                type: 'server',
+                                message: msg,
+                            });
+                        }
+                    });
+                }
+                setServerError(
+                    result.message || 'Invalid username or password.',
+                );
                 return;
             }
 
-            onSuccess(result.user?.username || username);
+            onSuccess(result.user?.username || data.username);
         } catch {
-            setError('Unable to reach server. Please try again.');
-            setLoading(false);
+            setServerError('Unable to reach server. Please try again.');
         }
     };
 
@@ -60,10 +83,14 @@ export default function AdminLogin({ onSuccess }) {
                     </Link>
                 </div>
 
-                <form onSubmit={handleSubmit} className="pt-6 space-y-5">
-                    {error && (
+                <form
+                    onSubmit={handleSubmit(onSubmit)}
+                    noValidate
+                    className="pt-6 space-y-5"
+                >
+                    {serverError && (
                         <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/40 text-red-400 text-sm font-medium">
-                            {error}
+                            {serverError}
                         </div>
                     )}
 
@@ -72,18 +99,26 @@ export default function AdminLogin({ onSuccess }) {
                             htmlFor="admin-username"
                             className="block text-xs font-bold uppercase tracking-wider text-lightGrey mb-2"
                         >
-                            Username
+                            Username <span className="text-primary">*</span>
                         </label>
                         <input
                             id="admin-username"
                             type="text"
                             autoComplete="username"
-                            value={username}
-                            onChange={(e) => setUsername(e.target.value)}
                             placeholder="Enter username"
-                            required
-                            className="form-control"
+                            disabled={isSubmitting}
+                            className={`form-control ${
+                                errors.username
+                                    ? 'border-red-500 focus:border-red-500'
+                                    : ''
+                            }`}
+                            {...register('username')}
                         />
+                        {errors.username && (
+                            <p className="text-red-500 text-xs sm:text-sm mt-1.5 font-medium">
+                                {errors.username.message}
+                            </p>
+                        )}
                     </div>
 
                     <div>
@@ -91,18 +126,21 @@ export default function AdminLogin({ onSuccess }) {
                             htmlFor="admin-password"
                             className="block text-xs font-bold uppercase tracking-wider text-lightGrey mb-2"
                         >
-                            Password
+                            Password <span className="text-primary">*</span>
                         </label>
                         <div className="relative">
                             <input
                                 id="admin-password"
                                 type={showPassword ? 'text' : 'password'}
                                 autoComplete="current-password"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Enter password"
-                                required
-                                className="form-control pr-16"
+                                disabled={isSubmitting}
+                                className={`form-control pr-16 ${
+                                    errors.password
+                                        ? 'border-red-500 focus:border-red-500'
+                                        : ''
+                                }`}
+                                {...register('password')}
                             />
                             <button
                                 type="button"
@@ -112,14 +150,19 @@ export default function AdminLogin({ onSuccess }) {
                                 {showPassword ? 'Hide' : 'Show'}
                             </button>
                         </div>
+                        {errors.password && (
+                            <p className="text-red-500 text-xs sm:text-sm mt-1.5 font-medium">
+                                {errors.password.message}
+                            </p>
+                        )}
                     </div>
 
                     <button
                         type="submit"
-                        disabled={loading}
+                        disabled={isSubmitting}
                         className="btn primary w-full"
                     >
-                        {loading ? 'Signing in...' : 'Sign In to CMS'}
+                        {isSubmitting ? 'Signing in...' : 'Sign In to CMS'}
                     </button>
                 </form>
             </div>

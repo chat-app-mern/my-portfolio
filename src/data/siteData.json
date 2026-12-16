@@ -134,7 +134,7 @@
         "paragraphs": [
             "I'm a Frontend Engineer based in Ahmedabad, India, with {experience} years of experience building responsive web applications with React.js, Next.js, and TypeScript. I've worked on public-facing websites, user dashboards, and admin tools with a focus on performance, usability, and code quality.",
             "My work includes building reusable components, integrating REST APIs, and developing subscription checkout, booking flows, and analytics dashboards. I use Redux Toolkit and Context API for state management, TanStack Query for data fetching and caching, Tailwind CSS for responsive UIs, Stripe for payments, and Socket.IO for real-time features.",
-            "With working knowledge of Node.js, Express.js, and MongoDB, I troubleshoot issues across the frontend and backend alongside QA and backend teams, and use AI-assisted tools to accelerate debugging before thoroughly reviewing and testing every change. I also hold a B.Tech in Information Technology from Charusat University (2024)."
+            "With working knowledge of Node.js, Express.js, Python, FastAPI, and MongoDB, I troubleshoot issues across the frontend and backend alongside QA and backend teams, and use AI-assisted tools to accelerate debugging before thoroughly reviewing and testing every change. I also hold a B.Tech in Information Technology from Charusat University (2024)."
         ],
         "tabs": [
             {
@@ -178,6 +178,10 @@
                     {
                         "name": "Grafana Faro Monitoring",
                         "detail": "Real-user frontend error tracking and production observability"
+                    },
+                    {
+                        "name": "Backend & API Integration",
+                        "detail": "Working knowledge of Node.js, Express.js, Python, and FastAPI for REST APIs and cross-stack debugging"
                     }
                 ]
             },
@@ -220,6 +224,10 @@
                     {
                         "name": "TypeScript",
                         "image": "/images/typescript.svg"
+                    },
+                    {
+                        "name": "Python",
+                        "image": "/images/python.svg"
                     },
                     {
                         "name": "HTML5",
@@ -274,6 +282,10 @@
                     {
                         "name": "NestJS",
                         "image": "/images/nestjs.svg"
+                    },
+                    {
+                        "name": "FastAPI",
+                        "image": "/images/fastapi.svg"
                     }
                 ]
             },
@@ -404,7 +416,7 @@
             "meta": {
                 "title": "Maurya Soni | Frontend Engineer (React, Next.js & TypeScript)",
                 "description": "Frontend Engineer with 2+ years of experience building fast, SEO-ready React.js, Next.js & TypeScript web apps, dashboards, and Stripe checkouts.",
-                "keywords": "Frontend Engineer, React.js Developer, Next.js Developer, TypeScript Developer, JavaScript, Tailwind CSS, Redux Toolkit, TanStack Query, Ahmedabad Frontend Engineer, Maurya Soni Portfolio",
+                "keywords": "Frontend Engineer, React.js Developer, Next.js Developer, TypeScript Developer, JavaScript, Python, FastAPI, Tailwind CSS, Redux Toolkit, TanStack Query, Ahmedabad Frontend Engineer, Maurya Soni Portfolio",
                 "og": {
                     "title": "Maurya Soni | Frontend Engineer — React.js, Next.js & TypeScript",
                     "description": "Explore Maurya Soni's portfolio: scalable React.js, Next.js & TypeScript web applications, dashboards, and real-time integrations.",
@@ -420,7 +432,8 @@
             "capabilities": [
                 "Responsive React.js, Next.js & TypeScript web apps",
                 "User dashboards, admin panels & data tables",
-                "Subscription checkout (Stripe) & real-time UI (Socket.IO)"
+                "Subscription checkout (Stripe) & real-time UI (Socket.IO)",
+                "Backend APIs & integrations (Node.js, Express.js, Python & FastAPI)"
             ],
             "meta": {
                 "title": "Contact Maurya Soni | Frontend Engineer — React & Next.js",
@@ -524,6 +537,7 @@
         "knowsAbout": [
             "JavaScript (ES6+)",
             "TypeScript",
+            "Python",
             "HTML5",
             "CSS3",
             "React.js",
@@ -541,6 +555,7 @@
             "Node.js",
             "Express.js",
             "NestJS",
+            "FastAPI",
             "MongoDB",
             "MySQL",
             "Elasticsearch",

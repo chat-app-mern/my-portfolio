@@ -1,7 +1,7 @@
 import Handlebars from 'handlebars';
 import Busboy from 'busboy';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import { contactFormServerSchema } from 'components/validations/contactForm.validation';
 import mailer from 'components/utils/mailer';
 
@@ -49,7 +49,7 @@ export default async function handler(req, res) {
 
         if (!validationResult.success) {
             const errors = {};
-            validationResult.error.errors.forEach((error) => {
+            (validationResult.error.issues || []).forEach((error) => {
                 const field = error.path[0];
                 if (!errors[field]) errors[field] = error.message;
             });
