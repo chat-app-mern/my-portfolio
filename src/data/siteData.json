@@ -181,7 +181,7 @@
                     },
                     {
                         "name": "Backend & API Integration",
-                        "detail": "Working knowledge of Node.js, Express.js, Python, and FastAPI for REST APIs and cross-stack debugging"
+                        "detail": "Working knowledge of Node.js, Express.js, Python, FastAPI, and SQLAlchemy for REST APIs and cross-stack debugging"
                     }
                 ]
             },
@@ -311,6 +311,10 @@
                     {
                         "name": "Sequelize",
                         "image": "/images/sequelize.svg"
+                    },
+                    {
+                        "name": "SQLAlchemy",
+                        "image": "/images/sqlalchemy.svg"
                     }
                 ]
             }
@@ -561,6 +565,7 @@
             "Elasticsearch",
             "Mongoose",
             "Sequelize",
+            "SQLAlchemy",
             "Grafana Faro",
             "SonarQube"
         ]
